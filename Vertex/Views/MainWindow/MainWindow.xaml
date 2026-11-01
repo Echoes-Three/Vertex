@@ -177,286 +177,255 @@
                     Grid.Column="0"
                     Width="1140" Height="840">
                     
-                    <Border
-                        Width="310" Height="130"
+                    <Grid 
+                        Width="320" Height="110"
                         Canvas.Left="{Binding WindowX, FallbackValue=0}"
                         Canvas.Top="{Binding WindowY, FallbackValue=0}"
                         Background="{StaticResource Brush-Gray-800}"
-                        CornerRadius="5"
                         Visibility="{Binding SetHourVisibility}"
                         MouseEnter="EnterSetHour"
                         MouseLeave="LeaveSetHour">
                         
-                        <Grid>
-                             <Grid
-                                 Width="270" Height="90">
-                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="15" /> <!--Up Button-->
-                                    <RowDefinition Height="60" /> <!--Digits-->
-                                    <RowDefinition Height="15" /> <!--Down Buttons-->
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="15" /><!--Spacer-->
-                                    <ColumnDefinition Width="70" /> <!--HH-->
-                                    <ColumnDefinition Width="15" /><!--:-->
-                                    <ColumnDefinition Width="70" /><!--MM-->
-                                    <ColumnDefinition Width="15" /><!--Spacer-->
-                                    <ColumnDefinition Width="70" /><!--TT-->
-                                    <ColumnDefinition Width="15" /><!--Spacer-->
-                                </Grid.ColumnDefinitions>
-    
-                                    <Border
-                                        Grid.Row="1"
-                                        Grid.Column="0" Grid.ColumnSpan="7"
-                                        Background="{StaticResource Brush-Gray-700}"/><!--Background-->
-                
-                                    <Border
-                                        Grid.Row="0" Grid.RowSpan="3"
-                                        Grid.Column="1"
-                                        Background="{StaticResource Brush-Gray-700}"/><!--HH Background-->
-                                    <Border
-                                        Grid.Row="0" Grid.RowSpan="3"
-                                        Grid.Column="3"
-                                        Background="{StaticResource Brush-Gray-700}"/><!--MM Background-->
-                                    <Border
-                                        Grid.Row="0" Grid.RowSpan="3"
-                                        Grid.Column="5"
-                                        Background="{StaticResource Brush-Gray-700}"/><!--TT Background-->
-                                    
-                                    <Path
-                                        Grid.Row="1" Grid.Column="2" 
-                                        Height="16"
-                                        Data="M 0,0 L 92,0 L 46,85 L 92,170 L 0,170 L 46,85 Z"
-                                        Fill="{StaticResource Brush-Gray-500}"
-                                        Stretch="Uniform"/> <!--VE-->
-                                    <Path
-                                        Grid.Row="1" Grid.Column="4" 
-                                        Height="16"
-                                        Data="M 0,0 L 92,0 L 46,85 L 92,170 L 0,170 L 46,85 Z"
-                                        Fill="{StaticResource Brush-Gray-500}"
-                                        Stretch="Uniform"/> <!--VE-->
-                                    
-                                    <Button
-                                        Grid.Row="0" Grid.Column="1" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="HU">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--HH Up Button-->
-                                    <Button
-                                        Grid.Row="2" Grid.Column="1" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="HD">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--HH Down Button-->
-                                               
-                                    <Button
-                                        Grid.Row="0" Grid.Column="3" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="MU">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--MM Up Button-->
-                                    <Button
-                                        Grid.Row="2" Grid.Column="3" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="MD">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--MM Down Button-->
-                                    
-                                    <Button
-                                        Grid.Row="0" Grid.Column="5" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="TU">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--TT Up Button-->
-                                    <Button
-                                        Grid.Row="2" Grid.Column="5" 
-                                        Command="{Binding OnSetTime}"
-                                        CommandParameter="TD">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button> <!--TT Down Button-->
-                                    
-                                    <TextBlock
-                                        Grid.Row="0" Grid.Column="1" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    <TextBlock
-                                        Grid.Row="2" Grid.Column="1" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    
-                                    <TextBlock
-                                        Grid.Row="0" Grid.Column="3" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    <TextBlock
-                                        Grid.Row="2" Grid.Column="3" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    
-                                    <TextBlock
-                                        Grid.Row="0" Grid.Column="5" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    <TextBlock
-                                        Grid.Row="2" Grid.Column="5" 
-                                        Text="+"
-                                        Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
-                                    
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        IsHitTestVisible="False"
-                                        Style="{StaticResource DurationSetterDigits}"
-                                        Text="{Binding Hour, FallbackValue=12}"/> <!--HH-->
-                                    <TextBlock
-                                       Grid.Row="1"
-                                       Grid.Column="3"
-                                       IsHitTestVisible="False"
-                                       Style="{StaticResource DurationSetterDigits}"
-                                        Text="{Binding Minute, FallbackValue=59}"/> <!--MM-->
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Grid.Column="5"
-                                        IsHitTestVisible="False"
-                                        Style="{StaticResource DurationSetterDigits}"
-                                        Text="{Binding Meridiem, FallbackValue=AM}"/> <!--TT-->
-                                        
-                                </Grid> <!--Time Setter-->
-                    
-                            <Grid 
-                                Width="60" Height="20"
-                                VerticalAlignment="Bottom"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"/>
-                            </Grid> <!--B-VE-->
-                            <Grid 
-                                Width="60" Height="20"
-                                VerticalAlignment="Top"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"/>
-                            </Grid> <!--T-VE-->
-                            
-                            <Grid 
-                                Width="40" Height="20"
-                                VerticalAlignment="Top" HorizontalAlignment="Left"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"
-                                    HorizontalAlignment="Left"
-                                    Margin="12,0,0,0"/>
-                            </Grid> <!--TL-VE-->
-                            <Grid 
-                                Width="40" Height="20"
-                                VerticalAlignment="Top" HorizontalAlignment="Right"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"
-                                    HorizontalAlignment="Right"
-                                    Margin="0,0,12,0"/>
-                            </Grid> <!--TR-VE-->
-                            
-                            <Grid 
-                                Width="40" Height="20"
-                                VerticalAlignment="Bottom" HorizontalAlignment="Left"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"
-                                    HorizontalAlignment="Left"
-                                    Margin="12,0,0,0"/>
-                            </Grid> <!--BL-VE-->
-                            <Grid 
-                                Width="40" Height="20"
-                                VerticalAlignment="Bottom" HorizontalAlignment="Right"
-                                IsHitTestVisible="False">
-                                
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="60" Height="2"/>
-                                <Border 
-                                    Background="{StaticResource Brush-Gray-600}"
-                                    Width="2" Height="20"
-                                    HorizontalAlignment="Right"
-                                    Margin="0,0,12,0"/>
-                            </Grid> <!--BR-VE-->
-                            
-                        </Grid> <!--Elements-->
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/> <!--Spacer-->
+                            <ColumnDefinition Width="25"/> <!--VE-->
+                            <ColumnDefinition Width="270"/> <!--Time Setter-->
+                            <ColumnDefinition Width="25"/> <!--VE-->
+                            <ColumnDefinition Width="*"/> <!--Spacer-->
+                        </Grid.ColumnDefinitions>
                         
-                    </Border> <!--Background-->
+                        <Grid
+                            Grid.Column="2"
+                            VerticalAlignment="Center">
+                            
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="15" /> <!--Up Button-->
+                                <RowDefinition Height="60" /> <!--Digits-->
+                                <RowDefinition Height="15" /> <!--Down Buttons-->
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="15" /><!--Spacer-->
+                                <ColumnDefinition Width="70" /> <!--HH-->
+                                <ColumnDefinition Width="15" /><!--:-->
+                                <ColumnDefinition Width="70" /><!--MM-->
+                                <ColumnDefinition Width="15" /><!--Spacer-->
+                                <ColumnDefinition Width="70" /><!--TT-->
+                                <ColumnDefinition Width="15" /><!--Spacer-->
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="0" Grid.ColumnSpan="7"
+                                Background="{StaticResource Brush-Gray-700}"/><!--Background-->
+        
+                            <Border
+                                Grid.Row="0" Grid.RowSpan="3"
+                                Grid.Column="1"
+                                Background="{StaticResource Brush-Gray-700}"/><!--HH Background-->
+                            <Border
+                                Grid.Row="0" Grid.RowSpan="3"
+                                Grid.Column="3"
+                                Background="{StaticResource Brush-Gray-700}"/><!--MM Background-->
+                            <Border
+                                Grid.Row="0" Grid.RowSpan="3"
+                                Grid.Column="5"
+                                Background="{StaticResource Brush-Gray-700}"/><!--TT Background-->
+                            
+                            <Path
+                                Grid.Row="1" Grid.Column="2" 
+                                Height="16"
+                                Data="M 0,0 L 92,0 L 46,85 L 92,170 L 0,170 L 46,85 Z"
+                                Fill="{StaticResource Brush-Gray-500}"
+                                Stretch="Uniform"/> <!--VE-->
+                            <Path
+                                Grid.Row="1" Grid.Column="4" 
+                                Height="16"
+                                Data="M 0,0 L 92,0 L 46,85 L 92,170 L 0,170 L 46,85 Z"
+                                Fill="{StaticResource Brush-Gray-500}"
+                                Stretch="Uniform"/> <!--VE-->
+                            
+                            <Button
+                                Grid.Row="0" Grid.Column="1" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="HU">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--HH Up Button-->
+                            <Button
+                                Grid.Row="2" Grid.Column="1" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="HD">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--HH Down Button-->
+                                       
+                            <Button
+                                Grid.Row="0" Grid.Column="3" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="MU">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--MM Up Button-->
+                            <Button
+                                Grid.Row="2" Grid.Column="3" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="MD">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--MM Down Button-->
+                            
+                            <Button
+                                Grid.Row="0" Grid.Column="5" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="TU">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--TT Up Button-->
+                            <Button
+                                Grid.Row="2" Grid.Column="5" 
+                                Command="{Binding OnSetTime}"
+                                CommandParameter="TD">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button> <!--TT Down Button-->
+                            
+                            <TextBlock
+                                Grid.Row="0" Grid.Column="1" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            <TextBlock
+                                Grid.Row="2" Grid.Column="1" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            
+                            <TextBlock
+                                Grid.Row="0" Grid.Column="3" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            <TextBlock
+                                Grid.Row="2" Grid.Column="3" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            
+                            <TextBlock
+                                Grid.Row="0" Grid.Column="5" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            <TextBlock
+                                Grid.Row="2" Grid.Column="5" 
+                                Text="+"
+                                Style="{StaticResource DurationSetterButtonIcon}"/> <!--Button Icon-->
+                            
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                IsHitTestVisible="False"
+                                Style="{StaticResource DurationSetterDigits}"
+                                Text="{Binding Hour, FallbackValue=12}"/> <!--HH-->
+                            <TextBlock
+                               Grid.Row="1"
+                               Grid.Column="3"
+                               IsHitTestVisible="False"
+                               Style="{StaticResource DurationSetterDigits}"
+                                Text="{Binding Minute, FallbackValue=59}"/> <!--MM-->
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="5"
+                                IsHitTestVisible="False"
+                                Style="{StaticResource DurationSetterDigits}"
+                                Text="{Binding Meridiem, FallbackValue=AM}"/> <!--TT-->
+                                
+                        </Grid> <!--Time Setter-->
+                        
+                        <Border
+                            Grid.Column="1"
+                            Width="16"
+                            HorizontalAlignment="Left"
+                            Background="{Binding ActivityColor, FallbackValue={StaticResource ElectricAquaBrush}}"/> <!--Activity Color Indicator / VE-->
+                        <Border
+                            Grid.Column="3"
+                            Width="16"
+                            HorizontalAlignment="Right"
+                            Background="{Binding ActivityColor, FallbackValue={StaticResource ElectricAquaBrush}}"/> <!--Activity Color Indicator / VE-->
+                        
+                        <Path 
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            Fill="{Binding ActivityColor, FallbackValue={StaticResource ElectricAquaBrush}}"
+                            Data="M 0,0 L 10,25 L 10,85 L 0,110 Z" /> <!--Activity Color Indicator / VE-->
+                        <Path 
+                            Grid.Column="3"
+                            HorizontalAlignment="Left"
+                            Fill="{Binding ActivityColor, FallbackValue={StaticResource ElectricAquaBrush}}"
+                            Data="M 0,25 L 10,0 L 10,110 L 0,85 Z" /> <!--Activity Color Indicator / VE-->
+                        
+                        <Path 
+                            Grid.Column="3"
+                            Stretch="Uniform"
+                            Height="40"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="{StaticResource Brush-Gray-700}"
+                            Data="F1 M 103,0 H 139 V 742 H 103 Z
+                            M 0,99 H 242 V 139 H 0 Z
+                            M 0,351 H 242 V 391 H 0 Z
+                            M 0,603 H 242 V 643 H 0 Z" /> <!--VE-->
+                        <Path 
+                            Grid.Column="1"
+                            Stretch="Uniform"
+                            Height="40"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="{StaticResource Brush-Gray-700}"
+                            Data="F1 M 103,0 H 139 V 742 H 103 Z
+                            M 0,99 H 242 V 139 H 0 Z
+                            M 0,351 H 242 V 391 H 0 Z
+                            M 0,603 H 242 V 643 H 0 Z" /> <!--VE-->
+                        
+                    </Grid>
+                    
                     
                 </Canvas> <!--Time Setter -->
                 

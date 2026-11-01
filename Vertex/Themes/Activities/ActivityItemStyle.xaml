@@ -110,18 +110,19 @@
     
     <!--Edit Activity Button Hover-->
     <Style x:Key="EditActivityButtonHover" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+        <Setter Property="Background" Value="Transparent"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=EditActivityButton, Path=IsMouseOver}" Value="True">
-                <Setter Property="Background" Value="{StaticResource Brush-Gray-500}"/>
+                <Setter Property="Background" Value="{StaticResource Brush-Gray-300}"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
     
     <!--Edit Activity Button-->
     <Style x:Key="EditActivityButton" TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Content" Value=" "/>
+        <Setter Property="FontSize" Value="25"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="FontWeight" Value="Regular"/>
@@ -130,14 +131,15 @@
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=EditActivityButton, Path=IsMouseOver}" Value="True">
-                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-200}"/>
+                <Setter Property="Content" Value="↖"/>
+                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-700}"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
     
     <!--Delete Activity Button Hover-->
     <Style x:Key="DeleteActivityButtonHover" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+        <Setter Property="Background" Value="Transparent"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=DeleteActivityButton, Path=IsMouseOver}" Value="True">
@@ -148,15 +150,17 @@
     
     <!--Delete Activity Button-->
     <Style x:Key="DeleteActivityButton" TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Content" Value=" "/>
+        <Setter Property="FontSize" Value="25"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="FontWeight" Value="Regular"/>
-        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-400}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-700}"/>
         <Setter Property="Width" Value="30"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=DeleteActivityButton, Path=IsMouseOver}" Value="True">
+                <Setter Property="Content" Value="✗"/>
                 <Setter Property="Foreground" Value="{StaticResource Brush-Gray-700}"/>
             </DataTrigger>
         </Style.Triggers>
@@ -183,6 +187,9 @@
             <DataTrigger Binding="{Binding ElementName=MainGrid, Path=IsMouseOver}" Value="True">
                 <Setter Property="Visibility" Value="Visible"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding ElementName=ShowContent, Path=IsChecked}" Value="True">
+                <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
     
@@ -190,16 +197,16 @@
     <Style x:Key="ActivityBackgroundHover" TargetType="{x:Type Border}">
         <Setter Property="CornerRadius" Value="3"/>
         <Setter Property="Background" Value="{StaticResource Brush-Gray-700}"/>
-        <Setter Property="Visibility" Value="Hidden"/>
+        <Setter Property="Opacity" Value="0.3"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=MainGrid, Path=IsMouseOver}" Value="True">
-                <Setter Property="Visibility" Value="Visible"/>
+                <Setter Property="Opacity" Value="1"/>
             </DataTrigger>
             
             <DataTrigger Binding="{Binding ElementName=ShowContent, Path=IsChecked}" Value="True">
-                <Setter Property="Visibility" Value="Visible"/>
                 <Setter Property="CornerRadius" Value="5,5,0,0"/>
+                <Setter Property="Opacity" Value="1"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>

@@ -5,16 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:activities="clr-namespace:Vertex.ViewModels.Activities"
              mc:Ignorable="d"
-             d:DesignHeight="152" d:DesignWidth="400"
+             d:DesignHeight="150" d:DesignWidth="400"
              d:DataContext="{d:DesignInstance Type=activities:ActivityItemViewModel}">
     
     <Border Margin="0,0,0,10">
         
-        <Grid x:Name="MainGrid">
+        <Grid x:Name="MainGrid" Background="Transparent">
             <Grid.RowDefinitions>
                 <RowDefinition Height="40"/> <!--Title Bar-->
-                <RowDefinition Height="2"/> <!--Spacer-->
-                <RowDefinition Style="{StaticResource ContentExpand}"/> <!--Contents-->
+                <RowDefinition Style="{StaticResource ContentExpand}"/> <!--Content-->
             </Grid.RowDefinitions>
             
             <Grid Grid.Row="0">
@@ -29,18 +28,16 @@
                     CornerRadius="5"
                     Style="{StaticResource ActivityBackgroundHover}"/> <!--Tob Bar Background-->
                 
-                <Border
+                <Border 
                     Grid.Column="0"
-                    Width="22"
-                    Height="22"
-                    VerticalAlignment="Center"
-                    CornerRadius="4"
-                    Background="{Binding ActivityColor, FallbackValue=Chartreuse}"
-                    RenderTransformOrigin="0.5,0.5">
-                    <Border.RenderTransform>
-                        <RotateTransform Angle="45"></RotateTransform>
-                    </Border.RenderTransform>
-                </Border> <!--Activity Color-->
+                    CornerRadius="5"
+                    Width="25" Height="25"
+                    Background="{Binding ActivityColor, FallbackValue=Chartreuse}"/> <!--Activity Color-->
+                
+                <Border 
+                    Grid.Column="0"
+                    Width="15" Height="15"
+                    Background="{StaticResource Brush-Gray-700}"/> <!--VE-->
                 
                 <TextBlock
                     Grid.Column="1"
@@ -49,7 +46,7 @@
                 
                 <ToggleButton 
                     x:Name="ShowContent"
-                    Grid.Column="1"
+                    Grid.Column="0" Grid.ColumnSpan="2"
                     Style="{StaticResource ShowContentToggle}"/> <!--Show Content Toggle-->
                 
                 <Grid Grid.Column="2" Style="{StaticResource ShowActivityActionButtons}">
@@ -65,6 +62,37 @@
                         <RowDefinition Height="5"/> <!--Spacer-->
                     </Grid.RowDefinitions>
                     
+                    <Border 
+                        Grid.Column="0" Grid.Row="1"
+                        BorderBrush="{StaticResource Brush-Gray-600}"
+                        BorderThickness="2"
+                        CornerRadius="3"/> <!--Delete Button Placement Border-->
+                    
+                    <Line 
+                        Grid.Column="0" Grid.Row="1"
+                        X1="0" Y1="30"
+                        X2="30" Y2="0"
+                        Stroke="{StaticResource Brush-Gray-600}"
+                        StrokeThickness="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"/> <!--Delete Button Placement Line-->
+                    
+                    <Border 
+                        Grid.Column="2" Grid.Row="1"
+                        BorderBrush="{StaticResource Brush-Gray-600}"
+                        BorderThickness="2"
+                        CornerRadius="3"/> <!--Edit Button Placement Border-->
+                    
+                    <Line 
+                        Grid.Column="2" Grid.Row="1"
+                        X1="0" Y1="30"
+                        X2="30" Y2="0"
+                        Stroke="{StaticResource Brush-Gray-600}"
+                        StrokeThickness="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"/> <!--Edit Button Placement Line-->
+                    
+                    
                     <Border Grid.Column="0" Grid.Row="1" 
                             CornerRadius="3"
                             Style="{StaticResource DeleteActivityButtonHover}"/> <!--Delete Activity Button Hover-->
@@ -78,14 +106,12 @@
                         x:Name="DeleteActivityButton"
                         Grid.Column="0" Grid.Row="1"
                         Style="{StaticResource DeleteActivityButton}"
-                        Content="✗"
                         Command="{Binding OnDeleteActivity}"/> <!--Delete Button-->
         
                     <Button 
                         x:Name="EditActivityButton"
                         Grid.Column="2" Grid.Row="1"
                         Style="{StaticResource EditActivityButton}"
-                        Content="→"
                         Command="{Binding OnEditActivity}"/> <!--Edit Button-->
                     
                 </Grid> <!--Buttons-->
@@ -93,13 +119,14 @@
             </Grid> <!--Title Bar-->
             
             <Border
-                Grid.Row="2"
+                Grid.Row="1"
                 CornerRadius="0,0,5,5"
                 Background="{StaticResource Brush-Gray-700}"/> <!--Content Dropdown Background-->
             
-            <Grid Grid.Row="2">
+            <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="20"/> <!--Days of Week-->
+                    <RowDefinition Height="15"/> <!--Days of Week-->
+                    <RowDefinition Height="5"/> <!--Spacer-->
                     <RowDefinition Height="85"/> <!--Content-->
                     <RowDefinition Height="5"/> <!--Spacer-->
                 </Grid.RowDefinitions>
@@ -110,31 +137,21 @@
                 </Grid.ColumnDefinitions>
                 
                 <Grid Grid.Column="1" Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="5"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Sun-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Mon-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Tue-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Wed-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Thu-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Fri-->
-                        <ColumnDefinition Width="2"/> <!--Spacer-->
-                        <ColumnDefinition Width="54"/> <!--Sat-->
-                        <ColumnDefinition Width="5"/> <!--Spacer-->
-                    </Grid.ColumnDefinitions>
                     
                     <Border 
-                        Grid.Column="1"
+                        Margin="0,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="0,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Sun}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -143,16 +160,22 @@
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        
-                    </Border> <!--Sun Background-->
+                    </Border> <!--Sun Indicator-->
                     
                     <Border 
-                        Grid.Column="3"
+                        Margin="56,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="56,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Mon}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -164,12 +187,19 @@
                     </Border> <!--Mon Background-->
                     
                     <Border 
-                        Grid.Column="5"
+                        Margin="112,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="112,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Tue}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -181,12 +211,19 @@
                     </Border> <!--Tue Background-->
                     
                     <Border 
-                        Grid.Column="7"
+                        Margin="168,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="168,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Wed}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -198,12 +235,19 @@
                     </Border> <!--Wed Background-->
                     
                     <Border 
-                        Grid.Column="9"
+                        Margin="224,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="224,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Thu}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -215,12 +259,19 @@
                     </Border> <!--Thu Background-->
                     
                     <Border 
-                        Grid.Column="11"
+                        Margin="280,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="280,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Fri}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -232,12 +283,19 @@
                     </Border> <!--Fri Background-->
                     
                     <Border 
-                        Grid.Column="13"
+                        Margin="336,0,0,0"
+                        Width="54"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource Brush-Gray-600}"/> <!--Sun Background-->
+                    <Border 
+                        Margin="336,0,0,0"
+                        Background="{Binding ActivityColor}"
                         Tag="{Binding Sat}">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}">
-                                <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
                                 <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Width" Value="54"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
                                 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
@@ -248,177 +306,14 @@
                         </Border.Style>
                     </Border> <!--Sat Background-->
                     
-                    
-                    <TextBlock
-                        Grid.Column="1"
-                        Text="SUN"
-                        Tag="{Binding Sun}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--SUN-->
-                    
-                    <TextBlock
-                        Text="MON"
-                        Grid.Column="3"
-                        Tag="{Binding Mon}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--MON-->
-                    
-                    <TextBlock
-                        Text="TUE"
-                        Grid.Column="5"
-                        Tag="{Binding Tue}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--TUE-->
-                    
-                    <TextBlock
-                        Text="WED"
-                        Grid.Column="7"
-                        Tag="{Binding Wed}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--WED-->
-                    
-                    <TextBlock
-                        Text="THU"
-                        Grid.Column="9"
-                        Tag="{Binding Thu}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--THU-->
-                    
-                    <TextBlock
-                        Text="FRI"
-                        Grid.Column="11"
-                        Tag="{Binding Fri}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--FRI-->
-                    
-                    <TextBlock
-                        Text="SAT"
-                        Grid.Column="13"
-                        Tag="{Binding Sat}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}">
-                                <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
-                                <Setter Property="FontSize" Value="13"/>
-                                <Setter Property="Foreground" Value="{StaticResource Brush-Gray-500}"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                <Setter Property="HorizontalAlignment" Value="Center"/>
-                                <Setter Property="TextAlignment" Value="Center"/>
-                                
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource Brush-Gray-300}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock> <!--SAT-->
-                    
-                </Grid> <!--Weekdays / fix binding to data-->
+                </Grid> <!--Weekdays-->
                 
                 <Border
-                    Grid.Column="1" Grid.Row="1"
+                    Grid.Column="1" Grid.Row="2"
                     Background="{StaticResource Brush-Gray-800}"/> <!--Content Background-->
                 
                 <TextBox
-                    Grid.Column="1" Grid.Row="1"
+                    Grid.Column="1" Grid.Row="2"
                     Style="{StaticResource ActivityContent}"
                     Text="{Binding EntryData.Content, FallbackValue=No Content}"/> <!--Content-->
                 

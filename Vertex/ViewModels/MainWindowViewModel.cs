@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.Messaging;
 using Vertex.MVVM;
 using Vertex.Data.Handlers;
@@ -305,6 +306,16 @@ public class MainWindowViewModel : ViewModelBase
         set
         {
             if (Equals(field, value)) return;
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+    
+    public Brush? ActivityColor
+    {
+        get;
+        set
+        {
             field = value;
             OnPropertyChanged();
         }

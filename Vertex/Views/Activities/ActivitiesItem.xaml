@@ -49,7 +49,9 @@
                     Grid.Column="0" Grid.ColumnSpan="2"
                     Style="{StaticResource ShowContentToggle}"/> <!--Show Content Toggle-->
                 
-                <Grid Grid.Column="2" Style="{StaticResource ShowActivityActionButtons}">
+                <Grid 
+                    Grid.Column="2" 
+                    Style="{StaticResource ShowActivityActionButtons}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="30"/> <!--Delete Button-->
                         <ColumnDefinition Width="5"/> <!--Spacer-->

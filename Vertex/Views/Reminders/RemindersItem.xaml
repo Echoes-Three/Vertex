@@ -13,7 +13,7 @@
         <Grid x:Name="MainGrid" Background="Transparent">
             <Grid.RowDefinitions>
                 <RowDefinition Height="40"/> <!--Top Bar-->
-                <RowDefinition Height="5*"/> <!--Spacer-->
+                <RowDefinition Height="5"/> <!--Spacer-->
                 <RowDefinition Height="155"/> <!--Content-->
             </Grid.RowDefinitions>
             
@@ -32,7 +32,7 @@
                 </Grid.RowDefinitions>
                 
                 <Border 
-                    Grid.Column="0" Grid.ColumnSpan="5" Grid.Row="0" Grid.RowSpan="2"
+                    Grid.Column="0" Grid.ColumnSpan="5" Grid.Row="0" Grid.RowSpan="3"
                     BorderBrush="{StaticResource Brush-Gray-600}"
                     BorderThickness="2"
                     Background="Transparent"
@@ -61,6 +61,7 @@
                     Text="{Binding SetFor, FallbackValue=In 5 Day(s)}"
                     Style="{StaticResource ReminderDateInfo}"/> <!--Reminder Date-->
                 
+                
                 <Grid 
                     Grid.Row="1" Grid.Column="3"
                     Style="{StaticResource ShowReminderActionButtons}">
@@ -70,6 +71,37 @@
                         <ColumnDefinition Width="30"/> <!--Edit Button-->
                     </Grid.ColumnDefinitions>
                     
+                    <Border 
+                        Grid.Column="0"
+                        BorderBrush="{StaticResource Brush-Gray-600}"
+                        BorderThickness="2"
+                        CornerRadius="3"/> <!--Delete Button Placement Border-->
+                    
+                    <Line 
+                        Grid.Column="0"
+                        X1="0" Y1="30"
+                        X2="30" Y2="0"
+                        Stroke="{StaticResource Brush-Gray-600}"
+                        StrokeThickness="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"/> <!--Delete Button Placement Line-->
+                    
+                    <Border 
+                        Grid.Column="2"
+                        BorderBrush="{StaticResource Brush-Gray-600}"
+                        BorderThickness="2"
+                        CornerRadius="3"/> <!--Edit Button Placement Border-->
+                    
+                    <Line 
+                        Grid.Column="2"
+                        X1="0" Y1="30"
+                        X2="30" Y2="0"
+                        Stroke="{StaticResource Brush-Gray-600}"
+                        StrokeThickness="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"/> <!--Edit Button Placement Line-->
+                    
+                    
                     <Border Grid.Column="0" 
                             CornerRadius="3"
                             Style="{StaticResource DeleteReminderButtonHover}"/> <!--Delete Activity Button Hover-->
@@ -77,11 +109,11 @@
                     <Border Grid.Column="2" 
                             CornerRadius="3"
                             Style="{StaticResource EditReminderButtonHover}"/> <!--Edit Activity Button Hover-->
+                    
                 
                     <Button 
                         x:Name="DeleteReminderButton"
                         Grid.Column="0"
-                        Content="✗"
                         Style="{StaticResource DeleteReminderButton}"
                         Command="{Binding OnDeleteReminder}"/><!--Delete Button-->
                 
@@ -89,8 +121,8 @@
                         x:Name="EditReminderButton"
                         Grid.Column="2"
                         Style="{StaticResource EditReminderButton}"
-                        Content="→"
                         Command="{Binding OnEditReminder}"/><!--Edit Button-->
+                    
                 </Grid> <!--Action Buttons-->
                 
             </Grid> <!--Top Bar-->

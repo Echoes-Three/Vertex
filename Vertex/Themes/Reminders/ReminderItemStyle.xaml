@@ -74,7 +74,7 @@
     
     <!--Edit Reminder Button Hover-->
     <Style x:Key="EditReminderButtonHover" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+        <Setter Property="Background" Value="Transparent"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=EditReminderButton, Path=IsMouseOver}" Value="True">
@@ -85,7 +85,8 @@
 
     <!--Edit Reminder Button-->
     <Style x:Key="EditReminderButton" TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Content" Value=" "/>
+        <Setter Property="FontSize" Value="25"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="FontWeight" Value="Regular"/>
@@ -94,6 +95,7 @@
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=EditReminderButton, Path=IsMouseOver}" Value="True">
+                <Setter Property="Content" Value="↖"/>
                 <Setter Property="Foreground" Value="{StaticResource Brush-Gray-200}"/>
             </DataTrigger>
         </Style.Triggers>
@@ -101,7 +103,7 @@
     
     <!--Delete Reminder Button Hover-->
     <Style x:Key="DeleteReminderButtonHover" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush-Gray-600}"/>
+        <Setter Property="Background" Value="Transparent"/>
         
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=DeleteReminderButton, Path=IsMouseOver}" Value="True">
@@ -112,7 +114,8 @@
     
     <!--Delete Reminder Button-->
     <Style x:Key="DeleteReminderButton" TargetType="{x:Type Button}" BasedOn="{StaticResource BasicButton}">
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Content" Value=" "/>
+        <Setter Property="FontSize" Value="25"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="FontWeight" Value="Regular"/>
@@ -122,6 +125,7 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding ElementName=DeleteReminderButton, Path=IsMouseOver}" Value="True">
                 <Setter Property="Foreground" Value="{StaticResource Brush-Gray-700}"/>
+                <Setter Property="Content" Value="✗"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
